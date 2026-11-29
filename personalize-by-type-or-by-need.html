@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3D2A4E">
+<meta name="description" content="Personalize by type, or by need? An 18-day diary study by Yanni Jiang of who feels better after asking for support.">
+<title>Personalize by type, or by need? | Yanni Jiang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap" rel="stylesheet">
+<style>
+  /* iPad animation values (same tablet as the homepage cover) */
+  @property --p  { syntax: "<number>"; inherits: true; initial-value: 0; }
+  @property --w  { syntax: "<number>"; inherits: true; initial-value: 0; }
+  @property --n1 { syntax: "<number>"; inherits: true; initial-value: 0; }
+  @property --n2 { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+  :root {
+    --purple: #3D2A4E;
+    --purple-dark: #2E1F3D;
+    --purple-soft: #F4F0F7;
+    --orange: #CC6F46;
+    --orange-ink: #A9522D;   /* orange that is dark enough for small text */
+    --cream: #F4EBDE;
+    --wash: #FAF6F0;
+    --text: #221B29;
+    --body: #3A3340;
+    --muted: #5E5866;
+    --border: #E7E2E9;
+    --content: 1120px;
+    --serif: "Source Serif 4", Georgia, serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body { margin: 0; background: #fff; color: var(--text); font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+  ::selection { background: var(--purple); color: #fff; }
+  h1, h2, h3, h4, p, figure, blockquote { margin-top: 0; }
+  h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; }
+  .container { width: min(var(--content), calc(100% - 64px)); margin-inline: auto; }
+  .skip-link { position: fixed; z-index: 100; top: -80px; left: 16px; padding: 10px 14px; border-radius: 6px; background: var(--purple); color: #fff; text-decoration: none; }
+  .skip-link:focus { top: 12px; }
+
+  /* Header — same as the homepage; the orange line doubles as reading progress */
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--purple); }
+  .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .logo { font-family: var(--serif); font-size: 21px; font-weight: 600; color: #fff; text-decoration: none; white-space: nowrap; }
+  .logo span { color: var(--orange); }
+  .site-nav { display: flex; flex-wrap: wrap; gap: clamp(16px, 2.6vw, 30px); }
+  .site-nav a { color: #fff; opacity: .78; font-size: 14px; font-weight: 600; text-decoration: none; text-underline-offset: 6px; }
+  .site-nav a:hover, .site-nav a[aria-current="page"] { opacity: 1; }
+  .site-nav a:hover { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; }
+  .progress { height: 5px; background: #E9C9B7; }
+  .progress span { display: block; height: 100%; background: var(--orange); transform-origin: left center; transform: scaleX(0); }
+
+  /* Hero */
+  .case-hero { padding: 28px 0 40px; }
+  .back-link { display: inline-block; font-size: 13px; font-weight: 600; color: var(--purple); text-decoration: none; }
+  .back-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: clamp(32px, 5vw, 72px); align-items: center; margin-top: 30px; }
+  .case-type { color: var(--muted); font-size: 13px; font-weight: 600; margin: 0 0 14px; }
+  .case-hero h1 { font-size: clamp(40px, 4.8vw, 64px); line-height: 1.06; letter-spacing: -.02em; margin: 0 0 18px; }
+  .hero-subtitle { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.35; color: var(--purple); margin: 0 0 22px; }
+  .hero-lead { max-width: 600px; font-size: 15px; line-height: 1.7; color: var(--muted); margin: 0; }
+  .hero-figure { margin: 0; }
+  .hero-figure figcaption { text-align: center; color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 52px 0 0; padding: 20px 0 0; border-top: 1px solid var(--border); }
+  .facts dt { color: var(--muted); font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+  .facts dd { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.5; }
+
+  /* The iPad (shared with the homepage) — 1em = 1% of the stage width */
+  .stage { display: grid; place-items: center; perspective: 1800px; container-type: inline-size;
+    transition: --p .35s ease, --w .7s ease, --n1 .5s cubic-bezier(.2,.8,.2,1) .8s, --n2 .9s cubic-bezier(.45,.05,.3,1) 1.35s; }
+  .hero-stage { aspect-ratio: 5 / 4; }
+  .hero-stage:hover { --p: 1; }
+  .stage.revealed { --w: 1; --n1: 1; --n2: 1; }
+  .ipad { position: relative; font-size: 1cqw; width: 84em; aspect-ratio: 1.43; padding: 2.5em; border-radius: 4.6em;
+    background: linear-gradient(150deg, #4A4352 0%, #1B1720 55%, #0F0C13 100%);
+    transform: translate(-1%, -2%) rotateY(-20deg) rotateX(9deg) rotateZ(-2deg);
+    box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.14), 9px 3px 0 -1px #2A2431, 9px 3px 0 0 #120F16, 44px 50px 64px -24px rgba(34,27,41,.42); }
+  .ipad-screen { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 2.4em; background: var(--wash); }
+  .ipad-screen svg { display: block; width: 100%; height: 100%; }
+  .ipad-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 32%); }
+  .screen-off { position: absolute; inset: 0; background: #060508; opacity: calc(1 - var(--w)); pointer-events: none; }
+  .pencil { position: absolute; left: 28%; top: -2.1em; width: 44%; height: 1.7em; border-radius: .9em .2em .2em .9em;
+    background: linear-gradient(180deg, #FFFFFF 0%, #EEEAF1 60%, #D9D2DF 100%);
+    box-shadow: inset 0 -1px 0 rgba(0,0,0,.08), 0 2px 3px rgba(0,0,0,.18);
+    transform: translateX(calc(var(--p) * 3em)); transition: transform .35s ease; }
+  .pencil::after { content: ""; position: absolute; right: -3.4em; top: 0; width: 3.6em; height: 100%;
+    background: linear-gradient(180deg, #F5F2F7, #D9D2DF); clip-path: polygon(0 0, 100% 42%, 100% 58%, 0 100%); }
+  .chip-on, .chip-text-on { opacity: var(--n1); }
+  .chip-text-off { opacity: calc(1 - var(--n1)); }
+  .ink { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--n2)); }
+  .today { opacity: calc(.35 + var(--n1) * .65); }
+
+  /* Accordions */
+  details { margin: 22px 0; }
+  details > summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; color: var(--purple); font-size: 14px; font-weight: 600; padding: 6px 0; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::before { content: "+"; display: grid; place-items: center; flex: none; width: 20px; height: 20px; border: 1.5px solid currentColor; border-radius: 50%; font-size: 14px; line-height: 1; }
+  details[open] > summary::before { content: "−"; }
+  details > summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .details-body { padding: 8px 0 4px 30px; }
+
+  /* The short version — the one summary box on the page */
+  .short { background: var(--wash); border-radius: 10px; padding: 34px 38px 36px; margin: 8px 0 80px; }
+  .short-label { color: var(--orange-ink); font-size: 13px; font-weight: 600; margin: 0 0 10px; }
+  .short-lead { font-family: var(--serif); font-weight: 500; font-size: clamp(19px, 1.9vw, 23px); line-height: 1.5; color: var(--text); max-width: none; margin: 0 0 30px; }
+  .short-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
+  .short-grid h3 { font-size: 19px; margin: 12px 0 8px; }
+  .short-grid p { font-size: 14.5px; line-height: 1.7; color: var(--body); margin: 0; }
+
+  /* Who / What / After thread markers: the depth bars fill as the question goes further */
+  .lv { display: inline-flex; align-items: center; gap: 8px; color: var(--purple); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+  .lv i { display: inline-grid; gap: 2px; width: 14px; }
+  .lv i b { display: block; height: 3px; border-radius: 1px; background: #DCD5DF; }
+  .lv-1 i b:nth-child(-n+1), .lv-2 i b:nth-child(-n+2), .lv-3 i b:nth-child(-n+3) { background: var(--orange); }
+  .lv em { font-style: normal; color: var(--muted); font-weight: 500; }
+
+  /* Layout: contents rail · reading column */
+  .case-layout { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 56px; align-items: start; }
+  .toc { position: sticky; top: 112px; font-size: 13px; }
+  .toc-heading { color: var(--muted); font-size: 12px; font-weight: 600; margin: 0 0 12px; }
+  .toc a { display: flex; gap: 10px; padding: 7px 0 7px 14px; border-left: 2px solid var(--border); color: var(--muted); text-decoration: none; line-height: 1.45; }
+  .toc a:hover { color: var(--text); }
+  .toc a.active { color: var(--text); border-color: var(--orange); font-weight: 600; }
+  .toc-foot { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; line-height: 1.6; }
+  .mobile-toc { display: none; }
+
+  .story { max-width: 720px; min-width: 0; }
+  .chapter { padding: 0; margin: 0 0 104px; }
+  .chapter:last-child, #impact { margin-bottom: 72px; }
+  .chapter-head { margin-bottom: 26px; }
+  .chapter-kicker { display: flex; align-items: baseline; gap: 12px; color: var(--muted); font-size: 13px; font-weight: 600; margin: 0 0 8px; }
+  .chapter h2 { font-size: clamp(28px, 3vw, 38px); line-height: 1.15; letter-spacing: -.015em; margin: 0; }
+  .story p { font-size: 16px; line-height: 1.78; color: var(--body); margin: 0 0 18px; }
+  .story h3 { font-size: 23px; line-height: 1.3; margin: 44px 0 14px; }
+  .story strong { color: var(--text); font-weight: 600; }
+  .story .intro { font-size: 18px; line-height: 1.75; color: var(--text); }
+
+  /* Bridges: the sentence that hands one step of the argument to the next */
+  .story p.bridge { display: grid; grid-template-columns: 24px 1fr; gap: 12px; margin: 30px 0 0; font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.55; color: var(--purple); }
+  .story p.bridge::before { content: ""; width: 24px; height: 24px; margin-top: 2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.2 2.6c.4 4.6 2.1 7.6 9.1 9.2-6.6 1.3-8.6 4.1-9.5 9.8-.9-5.8-3.3-8.5-9.4-9.6 6.2-1.4 8.9-4.3 9.8-9.4z' fill='%23CC6F46' fill-opacity='.2' stroke='%23CC6F46' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M19.4 2.9l.5 2.4M20.9 3.9l-2.4.5' stroke='%23CC6F46' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain; }
+
+  /* Scenarios (product examples) */
+  .scenario { margin: 30px 0; padding: 2px 0 2px 22px; border-left: 3px solid var(--purple); }
+  .story .scenario p { font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.6; color: var(--text); margin: 0; }
+
+  /* A mini-head followed by its text */
+  .mini-head { display: block; font-family: var(--serif); font-size: 18px; font-weight: 600; line-height: 1.35; color: var(--text); margin-bottom: 6px; }
+  .points { list-style: none; padding: 0; margin: 22px 0; }
+  .points > li { padding: 12px 0; }
+  .points p { margin: 0 !important; }
+  .points.numbered > li { display: grid; grid-template-columns: 44px 1fr; gap: 6px; }
+  .points .n { font-family: var(--serif); font-size: 26px; line-height: 1.05; color: var(--orange); }
+  .callout { margin: 34px 0; padding: 20px 22px; background: var(--wash); border-radius: 10px; }
+  .callout p { margin: 0 !important; }
+
+  /* White cards inside the reading column */
+  .note { margin: 24px 0 0; padding: 18px 20px 20px; border: 1px solid var(--border); border-radius: 10px; }
+  .notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0 0; }
+  .notes-grid .note { margin: 0; }
+  .story .note p { font-size: 14.5px; line-height: 1.7; margin: 0; }
+  .note .mini-head { font-size: 17px; }
+  .story .note .item { margin-top: 12px; font-family: var(--serif); font-style: italic; font-size: 15px; line-height: 1.55; color: var(--text); }
+  .note .item small { display: block; font-family: "DM Sans", sans-serif; font-style: normal; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
+
+  /* The central decision; the sharpened version sits in cream */
+  .question-box { margin: 28px 0; padding: 22px 24px 24px; background: var(--purple-soft); border-radius: 10px; }
+  .question-box .q-label { display: block; color: var(--purple); font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+  .story .question-box p { font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.5; color: var(--text); margin: 0; }
+  .question-box.sharpened { background: var(--cream); }
+  .question-box.sharpened .q-label { color: var(--orange-ink); }
+
+  /* Research questions */
+  .rq-list { list-style: none; padding: 0; margin: 22px 0; }
+  .rq-list li { display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding: 10px 0; }
+  .rq-list .lv { padding-top: 4px; }
+  .rq-list p { margin: 0 !important; color: var(--text) !important; }
+
+  /* Tables */
+  .table-scroll { overflow-x: auto; margin: 22px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55; }
+  th, td { text-align: left; vertical-align: top; padding: 13px 14px 13px 0; border-bottom: 1px solid var(--border); color: var(--body); font-weight: 400; }
+  thead th { color: var(--muted); font-size: 12px; font-weight: 600; border-bottom-color: #CFC8D2; }
+  tbody th { color: var(--text); font-weight: 600; }
+  tbody th .lv { display: flex; }
+  .scorecard td:nth-child(2) { color: var(--muted); }
+  .res { font-weight: 600; color: var(--muted); }
+  .res.trend { color: var(--orange-ink); }
+  .res.opposite { color: var(--purple); }
+
+  /* My role: one ownership card, three columns */
+  .ownership { margin: 28px 0 44px; padding: 24px 26px 22px; background: var(--wash); border-radius: 12px; }
+  .story .ownership-title { color: var(--muted); font-size: 13px; font-weight: 600; margin: 0 0 14px; }
+  .ownership-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin: 0; }
+  .ownership-grid dt { font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .ownership-grid dd { margin: 0; font-size: 14.5px; line-height: 1.65; color: var(--body); }
+  .story .inherited { margin: 22px 0 0; font-size: 14.5px; line-height: 1.65; color: var(--body); }
+  .inherited-label { display: block; color: var(--muted); font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+
+  /* Study sequence: one continuous arrow bar, read left to right */
+  .steps { list-style: none; padding: 0; margin: 34px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .steps li { min-width: 0; padding-right: 14px; }
+  .steps li + li { margin-left: -12px; }
+  .steps li:last-child { padding-right: 0; }
+  .step-bar { display: block; height: 40px; line-height: 40px; margin: 0 -14px 14px 0; padding-left: 30px; font-size: 12.5px; font-weight: 700; color: var(--purple); background: #EEE7F2;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%, 16px 50%); }
+  .steps li:first-child .step-bar { padding-left: 16px; border-radius: 6px 0 0 6px; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); }
+  .steps li:nth-child(2) .step-bar { background: #DDD1E7; }
+  .steps li:last-child .step-bar { background: var(--purple); color: #fff; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 16px 50%); border-radius: 0 6px 6px 0; margin-right: 0; }
+  .steps li > strong, .steps li > p { margin-left: 16px; }
+  .steps li:first-child > strong, .steps li:first-child > p { margin-left: 2px; }
+  .steps strong { display: block; font-family: var(--serif); font-size: 17px; }
+  .story .steps p { font-size: 14px; line-height: 1.65; margin-top: 4px; margin-bottom: 0; color: var(--muted); }
+
+  /* Findings */
+  .finding { margin: 54px 0 0; }
+  .finding:first-of-type { margin-top: 30px; }
+  .finding-tag { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+  .story .finding h3 { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.28; margin: 0 0 14px; }
+  .story .strength-note { display: flex; align-items: flex-start; gap: 10px; line-height: 1.6; font-size: 13.5px; color: var(--muted); font-style: italic; margin: 0 0 24px; }
+  .story .strength-note .meter { flex: none; margin-top: 8px; padding: 0; }
+  .kv { display: grid; grid-template-columns: 112px 1fr; gap: 20px; }
+  .kv .k { color: var(--muted); font-size: 13px; font-weight: 600; padding-top: 4px; }
+  .kv.means { margin-top: 26px; padding: 18px 20px; background: var(--wash); border-radius: 10px; }
+  .kv.means .k { color: var(--orange-ink); }
+  .kv.means p { color: var(--text); }
+  .kv > div > p:last-child { margin-bottom: 0; }
+
+  /* Figures drawn in the page */
+  .figure { margin: 28px 0; padding: 22px 24px; border: 1px solid var(--border); border-radius: 10px; }
+  .story .figure .fig-title { font-family: var(--serif); font-size: 19px; font-weight: 600; line-height: 1.35; color: var(--text); margin: 0 0 4px; }
+  .story .figure .fig-sub { font-size: 13px; line-height: 1.6; color: var(--muted); margin: 0 0 16px; }
+  .story .figure .fig-note { font-size: 12.5px; line-height: 1.6; color: var(--muted); margin: 16px 0 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .legend i { width: 18px; height: 3px; border-radius: 2px; }
+  .key-comfort { background: var(--orange); }
+  .key-none { background: var(--purple); }
+  .slopes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .slopes svg, .slope-one svg { display: block; width: 100%; height: auto; }
+  .slope-one { max-width: 340px; }
+  .pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .story .pair-name { font-weight: 700; font-size: 14px; line-height: 1.4; color: var(--text); margin: 0; }
+  .story .pair-sub { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 2px 0 14px; }
+  .pair-vals { display: flex; gap: 28px; }
+  .pair-vals strong { display: block; font-family: var(--serif); font-size: 38px; font-weight: 600; line-height: 1; }
+  .pair-vals .on strong { color: var(--orange-ink); }
+  .pair-vals .off strong { color: #8E8594; }
+  .pair-vals small { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); }
+
+  /* Expected vs. found factor structure */
+  .factor-fig { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 28px; }
+  .factor-fig .side-label { color: var(--muted); font-size: 12px; font-weight: 600; margin: 0 0 10px; }
+  .expected { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .found { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .fbox { min-height: 74px; padding: 10px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; line-height: 1.35; color: var(--text); }
+  .expected .fbox { background: var(--purple-soft); }
+  .found .fbox { background: var(--wash); color: var(--muted); font-weight: 500; }
+  .found .fbox.named { background: var(--cream); color: var(--text); font-weight: 600; }
+  .dots { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--purple); }
+  .fig-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+  .fig-stats strong { display: block; font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1.1; }
+  .fig-stats span { display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+
+  /* Hypotheses with a confidence gauge */
+  .hyps { list-style: none; padding: 0; margin: 24px 0; }
+  .hyp { display: grid; grid-template-columns: 40px 1fr; gap: 10px; padding: 16px 0; }
+  .hyp .n { font-family: var(--serif); font-size: 24px; line-height: 1.1; color: var(--orange); }
+  .story .hyp-text { font-size: 16px; color: var(--text); margin: 0 0 12px; }
+  .hyp-text .mini-head { font-size: 17px; margin-bottom: 4px; }
+  .conf { display: grid; grid-template-columns: 54px 1fr; gap: 12px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+  .meter { display: inline-flex; gap: 3px; padding-top: 7px; }
+  .meter b { width: 15px; height: 5px; border-radius: 2px; background: #E2DCE4; }
+  .meter b.on { background: var(--purple); }
+
+  .contrib { list-style: none; padding: 0; margin: 14px 0 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 30px; }
+  .contrib li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.65; color: var(--body); }
+  .contrib li::before { content: ""; position: absolute; left: 0; top: 9px; width: 7px; height: 7px; background: var(--orange); }
+  .small-label { color: var(--orange-ink) !important; font-size: 13px !important; font-weight: 600; margin: 30px 0 10px !important; }
+
+  /* Closing */
+  .closing { padding: 8px 0 24px; }
+  .reflection { margin: 0 0 48px; padding: 0; }
+  .reflection p { font-family: var(--serif); font-weight: 500; font-size: clamp(24px, 2.6vw, 31px); line-height: 1.42; color: var(--text); margin: 0; }
+  .case-nav { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-top: 22px; border-top: 1px solid var(--border); }
+  .case-nav a { text-decoration: none; }
+  .case-nav .back { font-size: 14px; font-weight: 600; color: var(--purple); }
+  .case-nav .next { text-align: right; }
+  .case-nav .next small { display: block; color: var(--muted); font-size: 12px; font-weight: 600; }
+  .case-nav .next span { font-family: var(--serif); font-size: 20px; font-weight: 600; }
+  .case-nav a:hover span, .case-nav .back:hover { text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px; }
+
+  footer { border-top: 1px solid var(--border); margin-top: 72px; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
+  .footer-inner p { margin: 0; }
+  .footer-inner a { color: var(--purple); font-weight: 600; text-underline-offset: 3px; }
+
+  /* Narrower screens: the rail becomes a menu, columns stack */
+  @media (max-width: 1000px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr) 340px; }
+  }
+  @media (max-width: 900px) {
+    .case-layout { grid-template-columns: 1fr; gap: 0; }
+    .toc { display: none; }
+    .mobile-toc { display: block; margin: 0 0 40px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; }
+    .mobile-toc nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; padding: 10px 0 4px; }
+    .mobile-toc a { color: var(--body); font-size: 14px; text-decoration: none; }
+    .story { max-width: none; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .short-grid { grid-template-columns: 1fr; gap: 20px; }
+  }
+  @media (max-width: 760px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-figure { order: -1; width: min(360px, 100%); }
+    .case-hero h1 br { display: none; }
+  }
+  @media (max-width: 700px) {
+    .container { width: calc(100% - 36px); }
+    .header-inner { min-height: 58px; gap: 12px; }
+    .logo { font-size: 17px; }
+    .site-nav { gap: 13px; }
+    .site-nav a { font-size: 12.5px; }
+    .short { padding: 24px 22px; margin-bottom: 56px; }
+    .kv, .rq-list li, .notes-grid { grid-template-columns: 1fr; gap: 6px; }
+    .notes-grid { gap: 14px; }
+    .ownership-grid { grid-template-columns: 1fr; gap: 18px; }
+    .ownership { padding: 20px; }
+    .steps { grid-template-columns: 1fr; gap: 18px; }
+    .steps li, .steps li + li { margin: 0; padding: 0; }
+    .steps li .step-bar, .steps li:first-child .step-bar, .steps li:last-child .step-bar { margin: 0 0 10px; padding-left: 14px; clip-path: none; border-radius: 6px; }
+    .steps li > strong, .steps li > p, .steps li:first-child > strong, .steps li:first-child > p { margin-left: 0; }
+    .figure { padding: 18px; }
+    .slopes, .pairs, .factor-fig, .fig-stats, .contrib { grid-template-columns: 1fr; }
+    .slope-one { max-width: none; }
+    .chapter { margin-bottom: 72px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+    .case-nav .next { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .stage, .pencil { transition: none; }
+  }
+</style>
+<noscript><style>.stage { --w: 1; --n1: 1; --n2: 1; }</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html#home" aria-label="Yanni Jiang, home">Yanni Jiang<span>.</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#projects" aria-current="page">Projects</a>
+      <a href="beyond.html">Beyond</a>
+      <a href="assets/Yanni-Jiang-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+  <div class="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+</header>
+
+<main id="main">
+  <section class="case-hero container" aria-labelledby="case-title">
+    <a class="back-link" href="index.html#projects">← All projects</a>
+    <div class="hero-grid">
+      <div>
+        <p class="case-type">Honors thesis · Diary study</p>
+        <h1 id="case-title">Personalize by type,<br>or by need?</h1>
+        <p class="hero-subtitle">An 18-day diary study of who feels better after asking for support</p>
+        <p class="hero-lead">Undergraduate honors thesis at Wake Forest University</p>
+      </div>
+      <figure class="hero-figure" aria-label="Conceptual illustration: a daily check-in on a tablet; not the study’s actual survey">
+        <div class="stage hero-stage" aria-hidden="true">
+          <div class="ipad">
+            <span class="pencil"></span>
+            <div class="ipad-screen">
+              <svg viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, Helvetica, Arial, sans-serif">
+                <rect width="600" height="420" fill="#FAF6F0"/>
+                <g stroke="#EDE5D9" stroke-width="1">
+                  <line x1="28" y1="122" x2="412" y2="122"/><line x1="28" y1="194" x2="412" y2="194"/><line x1="28" y1="276" x2="412" y2="276"/>
+                </g>
+                <text x="28" y="52" font-family="Source Serif 4, Georgia, serif" font-size="30" font-weight="600" fill="#3D2A4E">Day 7</text>
+                <text x="28" y="76" font-size="13" fill="#5E5866">Tuesday · check-in opened at 4:00 PM</text>
+
+                <text x="28" y="146" font-size="12" font-weight="600" fill="#5E5866">Who did you ask for help?</text>
+                <circle cx="42" cy="171" r="12" fill="#CC6F46"/>
+                <text x="42" y="175.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">M</text>
+                <text x="62" y="176" font-size="15" font-weight="600" fill="#221B29">Maya, roommate</text>
+
+                <text x="28" y="218" font-size="12" font-weight="600" fill="#5E5866">What did you need?</text>
+                <rect x="28" y="232" width="140" height="30" rx="15" fill="none" stroke="#CFC6D6"/>
+                <rect class="chip-on" x="28" y="232" width="140" height="30" rx="15" fill="#3D2A4E"/>
+                <text class="chip-text-off" x="98" y="252" font-size="13" font-weight="600" fill="#3A3340" text-anchor="middle">Emotional support</text>
+                <text class="chip-text-on" x="98" y="252" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Emotional support</text>
+                <rect x="176" y="232" width="78" height="30" rx="15" fill="none" stroke="#CFC6D6"/>
+                <text x="215" y="252" font-size="13" font-weight="600" fill="#3A3340" text-anchor="middle">Advice</text>
+                <rect x="262" y="232" width="120" height="30" rx="15" fill="none" stroke="#CFC6D6"/>
+                <text x="322" y="252" font-size="13" font-weight="600" fill="#3A3340" text-anchor="middle">Hands-on help</text>
+
+                <text x="28" y="300" font-size="12" font-weight="600" fill="#5E5866">How did talking to Maya affect how you felt?</text>
+                <g font-size="17" font-weight="600" fill="#221B29" text-anchor="middle">
+                  <text x="52" y="340">−3</text><text x="106" y="340">−2</text><text x="160" y="340">−1</text><text x="214" y="340">0</text>
+                  <text x="268" y="340">+1</text><text x="322" y="340">+2</text><text x="376" y="340">+3</text>
+                </g>
+                <text x="40" y="368" font-size="11" fill="#5E5866">a lot worse</text>
+                <text x="388" y="368" font-size="11" fill="#5E5866" text-anchor="end">a lot better</text>
+                <path class="ink" pathLength="1" d="M339 326 C 340 312, 322 309, 309 314 C 297 319, 295 337, 307 345 C 320 352, 340 345, 341 331 C 342 322, 334 315, 324 316" fill="none" stroke="#CC6F46" stroke-width="2.6" stroke-linecap="round"/>
+
+                <g transform="translate(444,28)">
+                  <rect width="132" height="364" rx="14" fill="#F4EBDE"/>
+                  <text x="16" y="30" font-size="12" font-weight="700" fill="#221B29">Your 18 days</text>
+                  <g font-size="9.5" font-weight="600" text-anchor="middle">
+                    <g fill="#CC6F46">
+                      <circle cx="28" cy="58" r="11"/><circle cx="54" cy="58" r="11"/><circle cx="80" cy="58" r="11"/><circle cx="106" cy="58" r="11"/>
+                      <circle cx="28" cy="86" r="11"/><circle cx="54" cy="86" r="11"/>
+                    </g>
+                    <g fill="#fff"><text x="28" y="61.5">1</text><text x="54" y="61.5">2</text><text x="80" y="61.5">3</text><text x="106" y="61.5">4</text><text x="28" y="89.5">5</text><text x="54" y="89.5">6</text></g>
+                    <circle class="today" cx="80" cy="86" r="11" fill="#3D2A4E"/>
+                    <text x="80" y="89.5" fill="#fff">7</text>
+                    <g fill="none" stroke="#D8CCBA">
+                      <circle cx="106" cy="86" r="10.5"/>
+                      <circle cx="28" cy="114" r="10.5"/><circle cx="54" cy="114" r="10.5"/><circle cx="80" cy="114" r="10.5"/><circle cx="106" cy="114" r="10.5"/>
+                      <circle cx="28" cy="142" r="10.5"/><circle cx="54" cy="142" r="10.5"/><circle cx="80" cy="142" r="10.5"/><circle cx="106" cy="142" r="10.5"/>
+                      <circle cx="28" cy="170" r="10.5"/><circle cx="54" cy="170" r="10.5"/>
+                    </g>
+                    <g fill="#8A8291"><text x="106" y="89.5">8</text><text x="28" y="117.5">9</text><text x="54" y="117.5">10</text><text x="80" y="117.5">11</text><text x="106" y="117.5">12</text><text x="28" y="145.5">13</text><text x="54" y="145.5">14</text><text x="80" y="145.5">15</text><text x="106" y="145.5">16</text><text x="28" y="173.5">17</text><text x="54" y="173.5">18</text></g>
+                  </g>
+                  <text x="16" y="222" font-size="12" font-weight="700" fill="#221B29">More support?</text>
+                  <rect x="16" y="236" width="58" height="28" rx="14" fill="#fff"/>
+                  <text x="52" y="254.5" font-size="12" font-weight="600" fill="#3A3340" text-anchor="middle">Yes</text>
+                  <rect x="80" y="236" width="40" height="28" rx="14" fill="#fff"/>
+                  <text x="100" y="254.5" font-size="12" font-weight="600" fill="#3A3340" text-anchor="middle">No</text>
+                  <path class="ink" pathLength="1" d="M24 250 l5 6 l10 -13" fill="none" stroke="#CC6F46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </svg>
+              <div class="screen-off"></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Conceptual graphic · not the study’s survey</figcaption>
+      </figure>
+    </div>
+
+    <dl class="facts" aria-label="Case study details">
+      <div><dt>Role</dt><dd>Research question · Analysis · Thesis · Data collection with the lab</dd></div>
+      <div><dt>Sample</dt><dd>74 college students · 18 days · 1,120 support-seeking issues</dd></div>
+      <div><dt>Methods</dt><dd>Daily diary (Qualtrics) · Attachment scale · Multilevel models · Factor analysis</dd></div>
+      <div><dt>Context</dt><dd>Wake Forest University · 2019–2020</dd></div>
+    </dl>
+  </section>
+
+  <div class="container">
+    <aside class="short" aria-label="Executive summary">
+      <p class="short-label">The short version</p>
+      <p class="short-lead">I expected a person’s attachment type to shape how support went. In this study, the need in the moment mattered more, and the scale I used to sort people did not hold up.</p>
+      <div class="short-grid">
+        <div>
+          <span class="lv lv-1"><i><b></b><b></b><b></b></i>Who</span>
+          <h3>Type did not predict who felt better.</h3>
+          <p>Neither attachment measure was linked to mood change after asking for support.</p>
+        </div>
+        <div>
+          <span class="lv lv-2"><i><b></b><b></b><b></b></i>What</span>
+          <h3>The need mattered more.</h3>
+          <p>When people needed emotional support, they felt slightly better (1.63 vs. 1.51 on a −3 to +3 scale) and still wanted more support (3.14 vs. 2.74).</p>
+        </div>
+        <div>
+          <span class="lv lv-3"><i><b></b><b></b><b></b></i>After</span>
+          <h3>Care-seekers tended to want more.</h3>
+          <p>A trend (p = .077), mainly when they did not need emotional support. I had predicted the opposite.</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="case-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-heading">In this case study</p>
+        <nav id="toc">
+          <a href="#role">My role</a>
+          <a href="#challenge">The question</a>
+          <a href="#approach">The approach</a>
+          <a href="#findings">Findings</a>
+          <a href="#implications">Interpretation</a>
+          <a href="#impact">Impact &amp; next steps</a>
+        </nav>
+        <p class="toc-foot">An undergraduate diary study.<br>Product implications are hypotheses, not validated outcomes.</p>
+      </aside>
+
+      <article class="story">
+        <details class="mobile-toc">
+          <summary>Jump to a section</summary>
+          <nav aria-label="Mobile section navigation">
+            <a href="#role">My role</a>
+            <a href="#challenge">The question</a>
+            <a href="#approach">Approach</a>
+            <a href="#findings">Findings</a>
+            <a href="#implications">Interpretation</a>
+            <a href="#impact">Impact</a>
+          </nav>
+        </details>
+
+        <!-- My role -->
+        <section class="chapter" id="role" aria-labelledby="role-title">
+          <header class="chapter-head"><h2 id="role-title">My role</h2></header>
+          <p class="intro">The project was my undergraduate honors thesis. I set the research question and hypotheses, ran the analysis, and wrote and defended the thesis, with feedback from my advisor.</p>
+          <div class="ownership">
+            <p class="ownership-title">I owned:</p>
+            <dl class="ownership-grid">
+              <div><dt>Framed the question.</dt><dd>Chose to study the extremes of attachment and wrote the hypotheses.</dd></div>
+              <div><dt>Ran the analysis.</dt><dd>Built the multilevel models with my advisor’s guidance. When most results came back null, I tested the scale’s structure.</dd></div>
+              <div><dt>Wrote and defended it.</dt><dd>Wrote the thesis and presented it to the honors faculty.</dd></div>
+            </dl>
+            <p class="inherited"><span class="inherited-label">I contributed:</span>data collection at every stage, from the pilot through the 18-day diary, and part of the online survey build.</p>
+            <p class="inherited"><span class="inherited-label">I inherited:</span>the lab’s daily support diary framework, which set the overall study design.</p>
+          </div>
+        </section>
+
+        <!-- The question -->
+        <section class="chapter" id="challenge" aria-labelledby="challenge-title">
+          <header class="chapter-head"><p class="chapter-kicker">The question &amp; context</p><h2 id="challenge-title">The question</h2></header>
+          <p class="intro">Products that offer support, from wellness apps to help chat, often tailor it to the person: a sign-up quiz, a user type, a persona. Tailoring by type assumes that who someone is predicts what will help them.</p>
+          <blockquote class="scenario" aria-label="Product example"><p>Picture a wellness app that sorts new users into “independent” and “needs reassurance” types, then adjusts how its coaches reply. Does the type predict whether a reply helps? Or does what the user needs that day matter more?</p></blockquote>
+
+          <h3>Why sorting by type deserves a closer look</h3>
+          <p>In psychology, attachment theory describes a similar kind of type: how much someone leans on others, or avoids leaning on them. Research on support had two gaps:</p>
+          <ol class="points numbered" aria-label="Two research gaps">
+            <li><span class="n">01</span><p><span class="mini-head">The extremes were missing.</span>Most studies compared secure and insecure people. Few looked at the far ends, even though strained relationships are common in many psychological disorders.</p></li>
+            <li><span class="n">02</span><p><span class="mini-head">The need was rarely part of the picture.</span>People ask for different things: emotional support, advice or hands-on help. The same person may need different support on different days.</p></li>
+          </ol>
+          <p>I focused on two extremes:</p>
+          <div class="notes-grid">
+            <aside class="note">
+              <p><span class="mini-head">Compulsive care-seeking</span>Doubting that others will be there, and seeking care again and again.</p>
+              <p class="item"><small>Example item</small>“My life is so full of problems that I have to depend a lot on this person.”</p>
+            </aside>
+            <aside class="note">
+              <p><span class="mini-head">Compulsive self-reliance</span>Handling everything alone and keeping others at a distance.</p>
+              <p class="item"><small>Example item</small>“I feel it is best not to depend on this person.”</p>
+            </aside>
+          </div>
+          <div class="callout"><p><span class="mini-head">Why it matters.</span>If type predicts outcomes, tailoring by type is worth building. If the need in the moment matters more, one question at the start of each conversation may do more than a sign-up quiz.</p></div>
+
+          <h3>The decision and research questions</h3>
+          <blockquote class="question-box"><span class="q-label">The decision</span><p>Should support be tailored to who someone is, or to what they need right now?</p></blockquote>
+          <p>I broke the decision into three questions:</p>
+          <ol class="rq-list">
+            <li><span class="lv lv-1"><i><b></b><b></b><b></b></i>Q1 <em>Who</em></span><p>Do people at either extreme feel better or worse after asking for support?</p></li>
+            <li><span class="lv lv-2"><i><b></b><b></b><b></b></i>Q2 <em>What</em></span><p>Does the kind of support people need change how much better they feel?</p></li>
+            <li><span class="lv lv-3"><i><b></b><b></b><b></b></i>Q3 <em>After</em></span><p>Who still wants more support once the conversation is over?</p></li>
+          </ol>
+          <p class="bridge">I predicted that type would matter. Care-seekers would feel better yet still want more, especially when they needed emotional support. Self-reliant people would gain less, and want less support whatever the issue.</p>
+        </section>
+
+        <!-- Approach -->
+        <section class="chapter" id="approach" aria-labelledby="approach-title">
+          <header class="chapter-head"><p class="chapter-kicker">The approach</p><h2 id="approach-title">Approach: an 18-day daily diary</h2></header>
+          <p class="intro">A daily diary caught each support conversation the same day it happened, instead of asking people to recall it weeks later. 74 students in an introductory psychology course took part (37 men, 37 women; average age 18.7). Together they logged 1,120 valid issues they sought support for.</p>
+          <ol class="steps" aria-label="Study sequence">
+            <li><span class="step-bar">01 · Intake</span><strong>About one hour</strong><p>A background survey, the attachment scale, and a list of the 15 people each participant was most likely to turn to.</p></li>
+            <li><span class="step-bar">02 · Daily diary</span><strong>18 days</strong><p>A survey link went out at 4 p.m. and stayed open until 2 a.m. Each entry covered the day’s issues, whom the person asked and how the conversation went. Three makeup days at the end covered missed entries.</p></li>
+            <li><span class="step-bar">03 · Analysis</span><strong>Multilevel models</strong><p>Each person logged many conversations, often with the same few supporters. The models gave each person and each supporter their own baseline, so a generally upbeat person or an especially helpful friend would not skew the results.</p></li>
+          </ol>
+
+          <h3>One measure per question</h3>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Question</th><th scope="col">Measure</th><th scope="col">Product relevance</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="lv lv-1"><i><b></b><b></b><b></b></i>Who</span></th><td>Pathological Attachment Pattern Scale (West &amp; Sheldon, 1988): two 10-item subscales, 5-point scale, taken at intake</td><td>A user type from a sign-up quiz</td></tr>
+                <tr><th scope="row"><span class="lv lv-2"><i><b></b><b></b><b></b></i>What</span></th><td>Each issue: “Which of the following kind of support did you need for this issue?” Comfort (emotional support), advice, tangible help or other; more than one allowed</td><td>What the user needs in this moment</td></tr>
+                <tr><th scope="row"><span class="lv lv-3"><i><b></b><b></b><b></b></i>After</span></th><td>Each conversation: mood change from −3 (I felt a lot worse) to +3 (I felt a lot better), and whether they wanted more support from anyone afterward</td><td>“Did this help?” and “Do you need more?”</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="notes-grid">
+            <aside class="note"><p><span class="mini-head">Why a diary?</span>A same-day report is closer to how a conversation actually felt than a single survey at the end. Daily diaries are also a standard design in support-seeking research.</p></aside>
+            <aside class="note"><p><span class="mini-head">Protecting data quality.</span>Before analysis, we dropped entries where the supporter was not one person (a pet, a deity or a group), the survey fell outside the window (with 15 minutes of leeway), the day was unclear, the issue was not real (gibberish, fictional or “nothing to say”), or the participant did not report when the issue started.</p></aside>
+          </div>
+          <p class="bridge">Results below are model estimates, comparing people one standard deviation above and below the average on each subscale.</p>
+        </section>
+
+        <!-- Findings -->
+        <section class="chapter" id="findings" aria-labelledby="findings-title">
+          <header class="chapter-head"><h2 id="findings-title">What I found</h2></header>
+          <p class="intro">Most of my predictions about type did not hold. The clearest result was about the need.</p>
+          <div class="table-scroll">
+            <table class="scorecard">
+              <thead><tr><th scope="col">Prediction</th><th scope="col">Expected</th><th scope="col">Found</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Care-seekers feel better after asking</th><td>Higher</td><td><span class="res">No link</span></td></tr>
+                <tr><th scope="row">Self-reliant people feel better after asking</th><td>Lower</td><td><span class="res">No link</span></td></tr>
+                <tr><th scope="row">Needing emotional support strengthens both</th><td>Yes</td><td><span class="res">No</span></td></tr>
+                <tr><th scope="row">Care-seekers want more support afterward</th><td>More</td><td><span class="res trend">Trend (p = .077)</span></td></tr>
+                <tr><th scope="row">Self-reliant people want more support afterward</th><td>Less</td><td><span class="res">No link</span></td></tr>
+                <tr><th scope="row">Care-seekers want even more when they need emotional support</th><td>Stronger</td><td><span class="res opposite">Weaker</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <article class="finding">
+            <p class="finding-tag">Finding 01 <span class="lv lv-1"><i><b></b><b></b><b></b></i>Answers Q1 <em>Who</em></span></p>
+            <h3>1. Type did not predict who felt better</h3>
+            <p class="strength-note"><span class="meter" aria-hidden="true"><b class="on"></b><b></b><b></b></span>Evidence strength: no effect detected. The scale itself was weak (see Interpretation).</p>
+            <div class="kv">
+              <span class="k">What we saw</span>
+              <div><p>People generally felt better after asking, between +1.47 and +1.65 on the −3 to +3 scale across groups. Neither attachment subscale was linked to how much better people felt, whether or not they needed emotional support.</p></div>
+            </div>
+            <figure class="figure" aria-labelledby="fig1-title">
+              <p class="fig-title" id="fig1-title">Mood change after asking, by attachment score</p>
+              <p class="fig-sub">Model estimates at 1 SD below and above average, other needs held constant. The axis shows 1.0 to 2.0 of the −3 to +3 scale.</p>
+              <div class="legend"><span><i class="key-comfort"></i>Needed emotional support</span><span><i class="key-none"></i>Did not need emotional support</span></div>
+              <div class="slopes">
+                <svg viewBox="0 0 320 240" role="img" aria-label="Care-seeking: did not need emotional support 1.47 at low and 1.56 at high; needed emotional support 1.62 at low and 1.65 at high.">
+                  <text x="0" y="18" font-size="14" font-weight="700" fill="#221B29">Care-seeking</text>
+                  <g stroke="#EFEBF1" stroke-width="1"><line x1="40" y1="40" x2="300" y2="40"/><line x1="40" y1="120" x2="300" y2="120"/><line x1="40" y1="200" x2="300" y2="200"/></g>
+                  <g font-size="11" fill="#5E5866" text-anchor="end"><text x="32" y="44">2.0</text><text x="32" y="124">1.5</text><text x="32" y="204">1.0</text></g>
+                  <line x1="96" y1="124.8" x2="226" y2="110.4" stroke="#3D2A4E" stroke-width="2.5"/>
+                  <line x1="96" y1="100.8" x2="226" y2="96" stroke="#CC6F46" stroke-width="2.5"/>
+                  <g fill="#3D2A4E"><circle cx="96" cy="124.8" r="4"/><circle cx="226" cy="110.4" r="4"/></g>
+                  <g fill="#CC6F46"><circle cx="96" cy="100.8" r="4"/><circle cx="226" cy="96" r="4"/></g>
+                  <g font-size="12" font-weight="600">
+                    <text x="86" y="104.8" text-anchor="end" fill="#A9522D">1.62</text><text x="86" y="128.8" text-anchor="end" fill="#3D2A4E">1.47</text>
+                    <text x="236" y="98" fill="#A9522D">1.65</text><text x="236" y="116" fill="#3D2A4E">1.56</text>
+                  </g>
+                  <g font-size="12" fill="#5E5866" text-anchor="middle"><text x="96" y="222">Low</text><text x="226" y="222">High</text></g>
+                </svg>
+                <svg viewBox="0 0 320 240" role="img" aria-label="Self-reliance: did not need emotional support 1.53 at low and 1.50 at high; needed emotional support 1.62 at low and 1.64 at high.">
+                  <text x="0" y="18" font-size="14" font-weight="700" fill="#221B29">Self-reliance</text>
+                  <g stroke="#EFEBF1" stroke-width="1"><line x1="40" y1="40" x2="300" y2="40"/><line x1="40" y1="120" x2="300" y2="120"/><line x1="40" y1="200" x2="300" y2="200"/></g>
+                  <g font-size="11" fill="#5E5866" text-anchor="end"><text x="32" y="44">2.0</text><text x="32" y="124">1.5</text><text x="32" y="204">1.0</text></g>
+                  <line x1="96" y1="115.2" x2="226" y2="120" stroke="#3D2A4E" stroke-width="2.5"/>
+                  <line x1="96" y1="100.8" x2="226" y2="97.6" stroke="#CC6F46" stroke-width="2.5"/>
+                  <g fill="#3D2A4E"><circle cx="96" cy="115.2" r="4"/><circle cx="226" cy="120" r="4"/></g>
+                  <g fill="#CC6F46"><circle cx="96" cy="100.8" r="4"/><circle cx="226" cy="97.6" r="4"/></g>
+                  <g font-size="12" font-weight="600">
+                    <text x="86" y="102.8" text-anchor="end" fill="#A9522D">1.62</text><text x="86" y="121.2" text-anchor="end" fill="#3D2A4E">1.53</text>
+                    <text x="236" y="99.6" fill="#A9522D">1.64</text><text x="236" y="124" fill="#3D2A4E">1.50</text>
+                  </g>
+                  <g font-size="12" fill="#5E5866" text-anchor="middle"><text x="96" y="222">Low</text><text x="226" y="222">High</text></g>
+                </svg>
+              </div>
+              <p class="fig-note">None of the slopes or their differences were reliable (all p &gt; .2).</p>
+            </figure>
+            <div class="kv means">
+              <span class="k">What it means</span>
+              <div><p>No link detected is not evidence that type does not matter. With this scale, the study cannot tell “no effect” from “a measure that missed it.”</p></div>
+            </div>
+          </article>
+
+          <article class="finding">
+            <p class="finding-tag">Finding 02 <span class="lv lv-2"><i><b></b><b></b><b></b></i>Answers Q2 <em>What</em></span></p>
+            <h3>2. The need mattered more than the type</h3>
+            <p class="strength-note"><span class="meter" aria-hidden="true"><b class="on"></b><b class="on"></b><b></b></span>Evidence strength: consistent, p &lt; .001 for both outcomes. The differences were small.</p>
+            <div class="kv">
+              <span class="k">What we saw</span>
+              <div><p>Emotional support was the most common need, named for 61% of issues. When people needed emotional support, they felt slightly better afterward than when they did not. They also wanted more support from someone afterward.</p></div>
+            </div>
+            <figure class="figure" aria-labelledby="fig2-title">
+              <p class="fig-title" id="fig2-title">Needed emotional support vs. did not</p>
+              <p class="fig-sub">Model estimates for a person with average scores on both subscales, other needs held constant.</p>
+              <div class="pairs">
+                <div>
+                  <p class="pair-name">Mood change</p>
+                  <p class="pair-sub">−3 to +3 scale</p>
+                  <div class="pair-vals"><div class="on"><strong>1.63</strong><small>Needed emotional support</small></div><div class="off"><strong>1.51</strong><small>Did not need emotional support</small></div></div>
+                </div>
+                <div>
+                  <p class="pair-name">Wanted more support</p>
+                  <p class="pair-sub">Higher = wanted more</p>
+                  <div class="pair-vals"><div class="on"><strong>3.14</strong><small>Needed emotional support</small></div><div class="off"><strong>2.74</strong><small>Did not need emotional support</small></div></div>
+                </div>
+              </div>
+            </figure>
+            <div class="kv means">
+              <span class="k">What it means</span>
+              <div><p>When people needed emotional support, the conversation did slightly more for mood and still left them wanting more. Feeling better and being done were different things.</p></div>
+            </div>
+          </article>
+
+          <article class="finding">
+            <p class="finding-tag">Finding 03 <span class="lv lv-3"><i><b></b><b></b><b></b></i>Answers Q3 <em>After</em></span></p>
+            <h3>3. Care-seekers tended to want more, mostly when they did not need emotional support</h3>
+            <p class="strength-note"><span class="meter" aria-hidden="true"><b class="on"></b><b></b><b></b></span>Evidence strength: trend, p = .077.</p>
+            <div class="kv">
+              <span class="k">What we saw</span>
+              <div><p>People higher in compulsive care-seeking tended to want more support afterward. The gap was clearest when they did not need emotional support. When they needed it, the gap was smaller and not reliable. Self-reliance showed no link either way.</p></div>
+            </div>
+            <figure class="figure" aria-labelledby="fig3-title">
+              <p class="fig-title" id="fig3-title">Wanting more support afterward, by attachment score</p>
+              <p class="fig-sub">Model estimates at 1 SD below and above average, other needs held constant. Higher = wanted more.</p>
+              <div class="legend"><span><i class="key-comfort"></i>Needed emotional support</span><span><i class="key-none"></i>Did not need emotional support</span></div>
+              <div class="slopes">
+                <svg viewBox="0 0 320 240" role="img" aria-label="Care-seeking: did not need emotional support 2.48 at low and 3.01 at high; needed emotional support 3.02 at low and 3.26 at high.">
+                  <text x="0" y="18" font-size="14" font-weight="700" fill="#221B29">Care-seeking</text>
+                  <g stroke="#EFEBF1" stroke-width="1"><line x1="40" y1="40" x2="300" y2="40"/><line x1="40" y1="120" x2="300" y2="120"/><line x1="40" y1="200" x2="300" y2="200"/></g>
+                  <g font-size="11" fill="#5E5866" text-anchor="end"><text x="32" y="44">3.4</text><text x="32" y="124">2.8</text><text x="32" y="204">2.2</text></g>
+                  <line x1="96" y1="90.7" x2="226" y2="92" stroke="#B9B1BC" stroke-width="1.2" stroke-dasharray="3 4"/>
+                  <line x1="96" y1="162.7" x2="226" y2="92" stroke="#3D2A4E" stroke-width="2.5"/>
+                  <line x1="96" y1="90.7" x2="226" y2="58.7" stroke="#CC6F46" stroke-width="2.5"/>
+                  <g fill="#3D2A4E"><circle cx="96" cy="162.7" r="4"/><circle cx="226" cy="92" r="4"/></g>
+                  <g fill="#CC6F46"><circle cx="96" cy="90.7" r="4"/><circle cx="226" cy="58.7" r="4"/></g>
+                  <g font-size="12" font-weight="600">
+                    <text x="86" y="94.7" text-anchor="end" fill="#A9522D">3.02</text><text x="86" y="166.7" text-anchor="end" fill="#3D2A4E">2.48</text>
+                    <text x="236" y="62.7" fill="#A9522D">3.26</text><text x="236" y="96" fill="#3D2A4E">3.01</text>
+                  </g>
+                  <text x="161" y="105" font-size="11" fill="#5E5866" text-anchor="middle">about equal</text>
+                  <g font-size="12" fill="#5E5866" text-anchor="middle"><text x="96" y="222">Low</text><text x="226" y="222">High</text></g>
+                </svg>
+                <svg viewBox="0 0 320 240" role="img" aria-label="Self-reliance: did not need emotional support 2.77 at low and 2.71 at high; needed emotional support 3.06 at low and 3.22 at high.">
+                  <text x="0" y="18" font-size="14" font-weight="700" fill="#221B29">Self-reliance</text>
+                  <g stroke="#EFEBF1" stroke-width="1"><line x1="40" y1="40" x2="300" y2="40"/><line x1="40" y1="120" x2="300" y2="120"/><line x1="40" y1="200" x2="300" y2="200"/></g>
+                  <g font-size="11" fill="#5E5866" text-anchor="end"><text x="32" y="44">3.4</text><text x="32" y="124">2.8</text><text x="32" y="204">2.2</text></g>
+                  <line x1="96" y1="124" x2="226" y2="132" stroke="#3D2A4E" stroke-width="2.5"/>
+                  <line x1="96" y1="85.3" x2="226" y2="64" stroke="#CC6F46" stroke-width="2.5"/>
+                  <g fill="#3D2A4E"><circle cx="96" cy="124" r="4"/><circle cx="226" cy="132" r="4"/></g>
+                  <g fill="#CC6F46"><circle cx="96" cy="85.3" r="4"/><circle cx="226" cy="64" r="4"/></g>
+                  <g font-size="12" font-weight="600">
+                    <text x="86" y="89.3" text-anchor="end" fill="#A9522D">3.06</text><text x="86" y="128" text-anchor="end" fill="#3D2A4E">2.77</text>
+                    <text x="236" y="68" fill="#A9522D">3.22</text><text x="236" y="136" fill="#3D2A4E">2.71</text>
+                  </g>
+                  <g font-size="12" fill="#5E5866" text-anchor="middle"><text x="96" y="222">Low</text><text x="226" y="222">High</text></g>
+                </svg>
+              </div>
+              <p class="fig-note">Care-seeking: p = .077 without an emotional-support need, p = .365 with it. Self-reliance: neither slope was reliable (p = .85 and .56).</p>
+            </figure>
+            <div class="kv means">
+              <span class="k">What it means</span>
+              <div><p>When they did not need emotional support, high care-seekers wanted about as much extra support (3.01) as low care-seekers did when they needed it (3.02). I had predicted the opposite: a bigger gap when emotional support was needed.</p></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Interpretation -->
+        <section class="chapter" id="implications" aria-labelledby="implications-title">
+          <header class="chapter-head"><p class="chapter-kicker">Interpretation &amp; product thinking</p><h2 id="implications-title">Why the predictions failed</h2></header>
+          <p class="intro">When most predictions failed, I checked the tools before the theory. Two problems stood out.</p>
+
+          <h3>The scale did not separate the two types</h3>
+          <p>Each subscale was internally consistent (Cronbach’s α = .87 and .88). But the two subscales were almost uncorrelated, where we expected a strong negative correlation. And the 20 items formed six factors, not two. Two of the six factors looked more like ordinary closeness and healthy care-seeking than like the extremes.</p>
+          <figure class="figure" aria-labelledby="fig4-title">
+            <p class="fig-title" id="fig4-title">Expected vs. found</p>
+            <p class="fig-sub">The scale assumed two factors of 10 items each. A factor analysis of the same 20 items found six.</p>
+            <div class="factor-fig">
+              <div>
+                <p class="side-label">Expected · 2 factors</p>
+                <div class="expected">
+                  <div class="fbox">Care-seeking<div class="dots" aria-label="10 items"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                  <div class="fbox">Self-reliance<div class="dots" aria-label="10 items"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                </div>
+              </div>
+              <div>
+                <p class="side-label">Found · 6 factors</p>
+                <div class="found">
+                  <div class="fbox named">Looked like closeness</div>
+                  <div class="fbox named">Looked like healthy care-seeking</div>
+                  <div class="fbox">Other</div>
+                  <div class="fbox">Other</div>
+                  <div class="fbox">Other</div>
+                  <div class="fbox">Other</div>
+                </div>
+              </div>
+            </div>
+            <div class="fig-stats">
+              <div><strong>α = .87 and .88</strong><span>Each subscale was internally consistent.</span></div>
+              <div><strong>Correlation ≈ 0</strong><span>Between the two subscales, where we expected a strong negative correlation.</span></div>
+            </div>
+          </figure>
+          <div class="callout"><p><span class="mini-head">Reliable is not the same as valid.</span>The items agreed with each other, but not along the lines the scale assumed. Sorting people by the subscale scores sorted them on a mix of things.</p></div>
+
+          <h3>The diary asked what people needed, not what they got</h3>
+          <p>The daily question was, “Which of the following kind of support did you need for this issue?” Someone who needed emotional support may have received advice. Without a question about the support people received, a mismatch was invisible.</p>
+          <blockquote class="question-box sharpened"><span class="q-label">Sharpened question</span><p>Did people get the kind of support they needed, and does a mismatch explain when support fails to help?</p></blockquote>
+          <div class="callout"><p><span class="mini-head">What I didn’t claim.</span>No link detected is not evidence that type does not matter, and a trend is not a finding. The clearest result, about emotional support, is a small correlational difference in one student sample.</p></div>
+
+          <h3>Product hypotheses to validate</h3>
+          <p>The hypotheses come from one academic study with college students, so they are directions to test.</p>
+          <ol class="hyps" aria-label="Product hypotheses and confidence">
+            <li class="hyp"><span class="n">1</span><div>
+              <p class="hyp-text"><span class="mini-head">Route by the need, not by a type.</span>Asking what someone needs right now (emotional support, advice or hands-on help) may predict how a conversation goes better than a quiz at sign-up.</p>
+              <div class="conf"><span class="meter" aria-hidden="true"><b class="on"></b><b class="on"></b><b></b></span><span>Findings 01–02 · Medium. A consistent pattern, but small differences in one sample.</span></div>
+            </div></li>
+            <li class="hyp"><span class="n">2</span><div>
+              <p class="hyp-text"><span class="mini-head">Track “felt better” and “need more” separately.</span>Conversations where people needed emotional support raised both mood and the wish for more support. A satisfaction score alone would count them as resolved.</p>
+              <div class="conf"><span class="meter" aria-hidden="true"><b class="on"></b><b class="on"></b><b></b></span><span>Finding 02 · Medium.</span></div>
+            </div></li>
+            <li class="hyp"><span class="n">3</span><div>
+              <p class="hyp-text"><span class="mini-head">Check a segment before building on it.</span>A score can look reliable and still mix several things. Test the score’s structure on your own users before targeting or personalizing with that score.</p>
+              <div class="conf"><span class="meter" aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b></span><span>The scale check · Strong for this scale. Other scales need their own check.</span></div>
+            </div></li>
+          </ol>
+          <blockquote class="scenario"><p>For example (hypothetical): before building the sign-up quiz, the wellness app from The question could test a cheaper signal: ask each user what would help right now. Afterward, ask two things: did this help, and do you want to keep talking?</p></blockquote>
+          <p>Each hypothesis should be tested with real product data before it shapes targeting or the roadmap.</p>
+        </section>
+
+        <!-- Impact -->
+        <section class="chapter" id="impact" aria-labelledby="impact-title">
+          <header class="chapter-head"><p class="chapter-kicker">Impact &amp; next steps</p><h2 id="impact-title">Impact</h2></header>
+          <p class="intro">The thesis mainly changed how I design and check research.</p>
+          <p class="small-label">Contribution</p>
+          <ul class="contrib">
+            <li>Completed and defended an honors thesis built on an 18-day diary study of 74 students and 1,120 support-seeking issues.</li>
+            <li>Showed that, in this sample, the kind of support people needed was linked to outcomes, while attachment type was not.</li>
+            <li>Documented two problems with the Pathological Attachment Pattern Scale for this use: nearly uncorrelated subscales, and six factors instead of two.</li>
+            <li>Changed how I work. Since this study, I check how a scale behaves in my own data before I use its scores to compare or segment people: reliability, how subscales relate, and whether items group as the scale claims. On my PhD project, my first analysis was a check of the Need to Belong Scale.</li>
+          </ul>
+          <div class="callout"><p><span class="mini-head">What transfers to product research.</span>A diary design for in-the-moment feedback, multilevel models for repeated data from the same people, checking a measure before segmenting on it, and reporting null results plainly.</p></div>
+          <details>
+            <summary>Limitations: what I could not conclude</summary>
+            <div class="details-body">
+              <ul class="points">
+                <li><p><span class="mini-head">Correlation, not cause.</span>Needing emotional support went with a better mood. The study cannot say emotional support caused the better mood.</p></li>
+                <li><p><span class="mini-head">Needed, not received.</span>The diary did not ask what support people got.</p></li>
+                <li><p><span class="mini-head">A weak measure.</span>The scale mixed six factors, so the null results on type are inconclusive.</p></li>
+                <li><p><span class="mini-head">Who it applies to.</span>74 students in one introductory psychology course, average age 18.7.</p></li>
+              </ul>
+            </div>
+          </details>
+
+          <h3>What I’d do next</h3>
+          <p class="bridge">The next step is to test the need-based view directly, with better measures.</p>
+          <ol class="points numbered">
+            <li><span class="n">1</span><p><span class="mini-head">Ask what people needed and what they got.</span>Compare outcomes when the two match and when they differ.</p></li>
+            <li><span class="n">2</span><p><span class="mini-head">Check the instrument on the pilot.</span>Test a scale’s structure on pilot data before the main study.</p></li>
+            <li><span class="n">3</span><p><span class="mini-head">Rerun with an established measure.</span>For example, the ECR-R (Fraley, Waller, &amp; Brennan, 2000), checked for structure first.</p></li>
+            <li><span class="n">4</span><p><span class="mini-head">Test the care-seeking trend with a larger sample.</span>The trend was p = .077 with 74 people, so set the prediction in advance.</p></li>
+          </ol>
+        </section>
+
+        <div class="closing">
+          <blockquote class="reflection"><p>What this taught me: before sorting people by type, check that the measure can sort them, and ask what they need.</p></blockquote>
+          <nav class="case-nav" aria-label="Case study navigation">
+            <a class="back" href="index.html#projects">← Back to projects</a>
+            <a class="next" href="same-score-different-story.html"><small>Next project</small><span>Same Score, Different Story.</span></a>
+          </nav>
+        </div>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <p>© <span id="year">2026</span> Yanni Jiang</p>
+    <a href="mailto:yanni.jiang@utexas.edu">yanni.jiang@utexas.edu</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Reading progress fills the orange header line; the contents rail follows the reader
+  (() => {
+    const bar = document.querySelector('.progress');
+    const fill = bar.querySelector('span');
+    const links = [...document.querySelectorAll('#toc a')];
+    const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    let queued = false;
+    function update() {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, window.scrollY / max));
+      fill.style.transform = `scaleX(${progress})`;
+      bar.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+      let current = '';
+      sections.forEach(section => { if (section.getBoundingClientRect().top <= window.innerHeight * 0.35) current = section.id; });
+      links.forEach(a => {
+        const on = a.getAttribute('href') === '#' + current;
+        a.classList.toggle('active', on);
+        on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current');
+      });
+      queued = false;
+    }
+    const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    update();
+  })();
+
+  // The hero iPad wakes up once the page loads: Emotional support is picked, then +2 is circled
+  (() => {
+    const stage = document.querySelector('.hero-stage');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    reduce ? stage.classList.add('revealed') : setTimeout(() => stage.classList.add('revealed'), 350);
+  })();
+</script>
+</body>
+</html>
