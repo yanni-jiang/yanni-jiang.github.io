@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3D2A4E">
+<meta name="description" content="Beyond work: where Yanni Jiang is from, what she likes to do, and a few favorite places and moments.">
+<title>Beyond Work | Yanni Jiang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #3D2A4E;
+    --purple-dark: #2E1F3D;
+    --orange: #CC6F46;
+    --orange-ink: #A9522D;   /* orange that is dark enough for small text */
+    --orange-light: #E8946B; /* orange that reads on the purple band */
+    --cream: #F4EBDE;
+    --wash: #FAF6F0;
+    --text: #221B29;
+    --body: #3A3340;
+    --muted: #5E5866;
+    --border: #E7E2E9;
+    --content: 1120px;
+    --serif: "Source Serif 4", Georgia, serif;
+    --emoji: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #fff; color: var(--text); font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+  ::selection { background: var(--purple); color: #fff; }
+  h1, h2, h3, p, figure { margin-top: 0; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; }
+  img { display: block; max-width: 100%; height: auto; }
+  .container { width: min(var(--content), calc(100% - 64px)); margin-inline: auto; }
+  .skip-link { position: fixed; z-index: 100; top: -80px; left: 16px; padding: 10px 14px; border-radius: 6px; background: var(--purple); color: #fff; text-decoration: none; }
+  .skip-link:focus { top: 12px; }
+
+  /* Header */
+  .site-header { background: var(--purple); border-bottom: 5px solid var(--orange); }
+  .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .logo { font-family: var(--serif); font-size: 21px; font-weight: 600; color: #fff; text-decoration: none; white-space: nowrap; }
+  .logo span { color: var(--orange); }
+  .site-nav { display: flex; flex-wrap: wrap; gap: clamp(16px, 2.6vw, 30px); }
+  .site-nav a { color: #fff; opacity: .78; font-size: 14px; font-weight: 600; text-decoration: none; text-underline-offset: 6px; }
+  .site-nav a:hover, .site-nav a[aria-current="page"] { opacity: 1; }
+  .site-nav a:hover { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; }
+
+  /* About */
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr);
+    align-items: center;
+    gap: clamp(36px, 6vw, 88px);
+    padding-block: clamp(56px, 7vw, 96px) clamp(64px, 8vw, 104px);
+  }
+  .about h1 { font-size: clamp(44px, 5.4vw, 72px); line-height: 1.04; letter-spacing: -.02em; margin: 0 0 36px; }
+  .label { font-family: inherit; color: var(--orange-ink); font-size: 18px; font-weight: 600; line-height: 1.3; margin: 0 0 10px; }
+  .about p.text { color: var(--body); font-size: clamp(16.5px, 1.3vw, 18px); line-height: 1.75; max-width: 640px; margin: 0 0 38px; }
+  .likes { list-style: none; margin: 0; padding: 0; max-width: 640px; }
+  .likes li {
+    display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: baseline;
+    color: var(--body); font-size: clamp(16.5px, 1.3vw, 18px); line-height: 1.7; margin: 0 0 12px;
+  }
+  .likes li:last-child { margin-bottom: 0; }
+  .likes .emoji { font-family: var(--emoji); font-size: 1.15em; line-height: 1; }
+  .likes strong { color: var(--text); font-weight: 600; }
+
+  .about-photo { position: relative; isolation: isolate; justify-self: end; width: min(100%, 410px); margin: 0 18px 18px 0; }
+  .about-photo::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; z-index: -1; border-radius: 14px; background: var(--cream); }
+  .about-photo img { position: relative; z-index: 1; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; background: var(--wash); }
+
+  /* Gallery */
+  .gallery-head { background: var(--purple); color: #fff; }
+  .gallery-head-inner { padding-block: clamp(44px, 5.5vw, 72px); }
+  .gallery-head h2 { font-size: clamp(36px, 4.2vw, 54px); line-height: 1.05; letter-spacing: -.015em; margin: 0 0 16px; }
+  .gallery-head p { color: rgba(255,255,255,.86); font-size: clamp(16.5px, 1.35vw, 19px); line-height: 1.7; margin: 0; max-width: 760px; }
+  .gallery-head a { color: var(--orange-light); font-weight: 600; white-space: nowrap; text-decoration-color: currentColor; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+  .gallery-head a:hover { color: #F2B08E; }
+
+  /* Full-width justified rows. Without script, a flex-wrap version of the same idea. */
+  .gallery { --g: 4px; display: flex; flex-wrap: wrap; gap: var(--g); padding-top: var(--g); background: #fff; }
+  .gallery figure { margin: 0; flex: var(--ar) 1 calc(var(--ar) * 300px); overflow: hidden; background: var(--wash); }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; }
+  .gallery.is-rows img { height: auto; }
+  .gallery.is-rows { flex-direction: column; flex-wrap: nowrap; }
+  .g-row { display: flex; gap: var(--g); }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--border); }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
+  .footer-inner p { margin: 0; }
+  .footer-inner a { color: var(--purple); font-weight: 600; text-underline-offset: 3px; }
+
+  @media (max-width: 860px) {
+    .about { grid-template-columns: 1fr; }
+    .about-photo { justify-self: start; width: min(100% - 18px, 360px); margin-top: 8px; }
+  }
+  @media (max-width: 640px) {
+    .container { width: calc(100% - 36px); }
+    .header-inner { flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; padding-block: 16px; }
+    .site-nav { gap: 20px; }
+    .about { padding-block: 48px 60px; }
+    .about h1 { margin-bottom: 28px; }
+    .likes li { grid-template-columns: 30px minmax(0, 1fr); }
+    .gallery { --g: 3px; }
+    .gallery figure { flex-basis: calc(var(--ar) * 150px); }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html#home" aria-label="Yanni Jiang, home">Yanni Jiang<span>.</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="beyond.html" aria-current="page">Beyond</a>
+      <a href="assets/Yanni-Jiang-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="about container" aria-labelledby="page-title">
+    <div>
+      <h1 id="page-title">Beyond Work</h1>
+
+      <h2 class="label">Home base</h2>
+      <p class="text">I grew up in Dalian, a seaside city in northeast China, so the sea has always felt like home, and seafood is still my favorite food. Since then, I've lived in a quiet town in North Carolina and in the nonstop rush of New York. Now I'm in Austin, working on my PhD at UT&nbsp;Austin.</p>
+
+      <h2 class="label">Off the clock</h2>
+      <ul class="likes">
+        <li><span class="emoji" aria-hidden="true">🌊</span><span><strong>Collecting seas.</strong> Wherever I travel, I go looking for the water. No two coastlines look, sound or taste quite the same.</span></li>
+        <li><span class="emoji" aria-hidden="true">🎾</span><span><strong>Tennis and swimming.</strong> One on land, one in the water, both good for clearing my head.</span></li>
+        <li><span class="emoji" aria-hidden="true">☕</span><span><strong>Café hopping.</strong> In a new city, finding a good café is usually my first stop.</span></li>
+        <li><span class="emoji" aria-hidden="true">🧁</span><span><strong>Baking.</strong> My stress level and the number of desserts I bake are strongly correlated. A busy week usually means a full kitchen.</span></li>
+        <li><span class="emoji" aria-hidden="true">🧸</span><span><strong>Small souvenirs.</strong> I collect little things that mark a city I've visited or a phase I'm in, from fridge magnets around the world to Jellycats. My newest is a Jellycat shaped like a pair of ski goggles.</span></li>
+        <li><span class="emoji" aria-hidden="true">🐶</span><span><strong>Dogs, any dog.</strong> I will cross the street to say hi. If you bring a dog to a coffee chat, you'll have my full attention.</span></li>
+      </ul>
+    </div>
+    <figure class="about-photo">
+      <img src="assets/images/beyond/beach-sunset.webp" alt="Yanni walking along a pebble beach as the sun sets over the sea" width="1000" height="1333" fetchpriority="high" decoding="async">
+    </figure>
+  </section>
+
+  <section aria-labelledby="gallery-title">
+    <div class="gallery-head">
+      <div class="container gallery-head-inner">
+        <h2 id="gallery-title">Snapshots</h2>
+        <p>Seas, plates and small moments I like to keep.<br>If you know a coastline or a café I should try next, please <a href="mailto:yanni.jiang@utexas.edu">send it my way</a>.</p>
+      </div>
+    </div>
+    <div class="gallery">
+    <figure style="--ar: 0.7500"><img src="assets/images/beyond/fishing.webp" alt="Yanni fishing from the edge of a small boat in a calm bay" width="900" height="1200" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 0.7500"><img src="assets/images/beyond/city-sunset.webp" alt="The sunset lined up at the end of a New York street" width="900" height="1200" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 0.7732"><img src="assets/images/beyond/uni-sushi.webp" alt="Two pieces of uni sushi and a box of mixed sashimi over rice" width="900" height="1164" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 2.2198"><img src="assets/images/beyond/coast-city.webp" alt="A coastal city of high-rises and green hills across a deep blue bay, with a lighthouse on the breakwater" width="2000" height="901" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 0.7500"><img src="assets/images/beyond/sashimi.webp" alt="A sashimi platter with sweet shrimp, salmon, tuna and scallop among flowers and leaves" width="900" height="1200" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 0.7494"><img src="assets/images/beyond/austin-skyline.webp" alt="The Austin skyline with the Texas Capitol dome between the towers" width="900" height="1201" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 0.8057"><img src="assets/images/beyond/crepe-cake.webp" alt="A homemade mille crêpe cake with fruit and cream, cut into quarters" width="900" height="1117" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 0.8000"><img src="assets/images/beyond/tennis.webp" alt="Yanni on a tennis court as the evening lights come on" width="900" height="1125" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 1.0000"><img src="assets/images/beyond/seafood-platter.webp" alt="A platter of raw oysters, clams and shrimp on seaweed" width="900" height="900" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 0.7500"><img src="assets/images/beyond/designer-toys.webp" alt="Four fluffy collectible art toys, one dressed as a cowboy and one in a red sweater" width="900" height="1200" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 0.7500"><img src="assets/images/beyond/layer-cake.webp" alt="A slice of homemade layer cake with cream frosting" width="900" height="1200" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 0.7500"><img src="assets/images/beyond/sunset-cliff.webp" alt="Yanni looking out at the sun setting over the sea" width="900" height="1200" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 1.0493"><img src="assets/images/beyond/dogs.webp" alt="Two fluffy gray poodles resting their chins on a tan leather sofa" width="1000" height="953" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 0.8000"><img src="assets/images/beyond/mountain-valley.webp" alt="Yanni with her arms raised, looking out over green mountains and a valley" width="900" height="1125" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 1.3333"><img src="assets/images/beyond/river-forest.webp" alt="A rushing mountain river between tall evergreen forests" width="1000" height="750" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 1.3333"><img src="assets/images/beyond/tennis-rackets.webp" alt="Two tennis rackets and two tennis balls on a green court" width="1000" height="750" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 1.3665"><img src="assets/images/beyond/plush-hawaii.webp" alt="Hawaii-themed character plush keychains with flower crowns, leis and ukuleles" width="1100" height="805" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 0.7500"><img src="assets/images/beyond/cocoa-dessert.webp" alt="A cocoa-dusted homemade dessert in a parchment-lined dish" width="900" height="1200" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 0.7500"><img src="assets/images/beyond/trail-sign.webp" alt="Yanni giving a thumbs-up next to an End of Trail sign below red rock cliffs" width="900" height="1200" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 1.3333"><img src="assets/images/beyond/strawberry-cake.webp" alt="A homemade strawberry cream sponge cake" width="1200" height="900" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 0.8094"><img src="assets/images/beyond/jellycat-bunnies.webp" alt="Yanni holding up two Jellycat bunnies" width="900" height="1112" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 0.7500"><img src="assets/images/beyond/iced-coffees.webp" alt="Two iced coffees topped with cocoa, held up on a sunny city street" width="900" height="1200" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 0.7500"><img src="assets/images/beyond/jellyfish.webp" alt="Yanni in front of a round aquarium window full of moon jellyfish" width="900" height="1200" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 1.0000"><img src="assets/images/beyond/sesame-buns.webp" alt="A tray of golden homemade buns topped with sesame seeds" width="900" height="900" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 0.7500"><img src="assets/images/beyond/jellycat-store.webp" alt="Yanni smiling and holding a giant round plush toy in a shop" width="900" height="1200" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 0.7500"><img src="assets/images/beyond/cream-cake.webp" alt="A slice of homemade cream layer cake, with the rest of the cake behind it" width="900" height="1200" loading="lazy" decoding="async"></figure>
+    <figure style="--ar: 1.0000"><img src="assets/images/beyond/sea-urchin.webp" alt="A freshly opened sea urchin full of bright orange uni" width="900" height="900" loading="lazy" decoding="async"></figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <p>© <span id="year">2026</span> Yanni Jiang</p>
+    <a href="mailto:yanni.jiang@utexas.edu">yanni.jiang@utexas.edu</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Gallery: split the photos, in order, into rows that run edge to edge.
+  // Each row is about the same height, and no photo is cropped.
+  (() => {
+    const gallery = document.querySelector('.gallery');
+    if (!gallery) return;
+    const figures = [...gallery.querySelectorAll('figure')];
+    const ratios = figures.map(fig => {
+      const img = fig.querySelector('img');
+      return img.getAttribute('width') / img.getAttribute('height');
+    });
+
+    // Contiguous split into k rows whose widths are as even as possible
+    const split = (a, k) => {
+      const n = a.length, mean = a.reduce((s, x) => s + x, 0) / k, pre = [0];
+      a.forEach(x => pre.push(pre[pre.length - 1] + x));
+      const cost = Array.from({ length: k + 1 }, () => new Array(n + 1).fill(Infinity));
+      const cut = Array.from({ length: k + 1 }, () => new Array(n + 1).fill(0));
+      cost[0][0] = 0;
+      for (let j = 1; j <= k; j++)
+        for (let i = j; i <= n; i++)
+          for (let p = j - 1; p < i; p++) {
+            const c = cost[j - 1][p] + (pre[i] - pre[p] - mean) ** 2;
+            if (c < cost[j][i]) { cost[j][i] = c; cut[j][i] = p; }
+          }
+      const rows = [];
+      for (let j = k, i = n; j > 0; j--) { const p = cut[j][i]; rows.unshift([p, i]); i = p; }
+      return rows;
+    };
+
+    let lastWidth = 0;
+    const layout = () => {
+      const width = gallery.clientWidth;
+      if (!width || width === lastWidth) return;
+      lastWidth = width;
+      const target = width >= 1100 ? 340 : width >= 700 ? 260 : 170;
+      const total = ratios.reduce((s, x) => s + x, 0);
+      const k = Math.max(1, Math.min(figures.length, Math.round(total * target / width)));
+      const rows = split(ratios, k).map(([from, to]) => {
+        const row = document.createElement('div');
+        row.className = 'g-row';
+        for (let i = from; i < to; i++) {
+          figures[i].style.flex = `${ratios[i]} 1 0%`;
+          row.append(figures[i]);
+        }
+        return row;
+      });
+      gallery.replaceChildren(...rows);
+      gallery.classList.add('is-rows');
+    };
+    layout();
+    let frame;
+    addEventListener('resize', () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(layout);
+    });
+  })();
+</script>
+</body>
+</html>
